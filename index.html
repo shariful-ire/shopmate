@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head><style id="cm-theme" data-cm-theme="sunset">@layer cm-theme{:root{--bg:#fffbf5;--surface:#ffffff;--surface-2:#f1f5f9;--border:#e2e8f0;--text:#1c1917;--muted:#57534e;--primary:#c2410c;--primary-fg:#ffffff;--primary-soft:#ffedd5;--primary-text:#c2410c;--success:#047857;--success-soft:#d1fae5;--warning:#b45309;--warning-soft:#fef3c7;--danger:#b91c1c;--danger-soft:#fee2e2;--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);--radius:16px;--font-sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-display:'Iowan Old Style','Palatino Linotype',Georgia,serif;--scheme:light;}*,*::before,*::after{box-sizing:border-box}html{color-scheme:var(--scheme)}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font:16px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased}h1,h2,h3,h4{font-family:var(--font-display);line-height:1.2;color:var(--text);margin:0 0 .5em}h1{font-size:clamp(1.75rem,4vw,2.5rem)}h2{font-size:clamp(1.35rem,3vw,1.75rem)}h3{font-size:1.15rem}p{margin:0 0 1em}a{color:var(--primary-text)}img,video,svg,canvas{max-width:100%;height:auto}.container{width:min(1120px,100% - 32px);margin-inline:auto}.stack{display:flex;flex-direction:column;gap:1rem}.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.muted{color:var(--muted)}.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:40px;padding:.55rem 1.15rem;border-radius:999px;border:1px solid transparent;background:var(--primary);color:var(--primary-fg);font:600 .9rem/1 var(--font-sans);cursor:pointer;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.btn:focus-visible,.input:focus-visible,.nav a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.btn-outline{background:transparent;color:var(--text);border-color:var(--border)}.btn-ghost{background:transparent;color:var(--text)}.btn-ghost:hover,.btn-outline:hover{background:var(--surface-2)}.btn-sm{min-height:32px;padding:.35rem .8rem;font-size:.8rem}.badge{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .6rem;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--surface-2);color:var(--text);white-space:nowrap}.badge-success{background:var(--success-soft);color:var(--success)}.badge-warning{background:var(--warning-soft);color:var(--warning)}.badge-danger{background:var(--danger-soft);color:var(--danger)}.badge-neutral{background:var(--surface-2);color:var(--muted)}.input,select.input,textarea.input{width:100%;min-height:40px;padding:.55rem .8rem;border-radius:calc(var(--radius) - 4px);border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}.table{width:100%;border-collapse:collapse;color:var(--text);font-size:.92rem}.table th{text-align:left;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);padding:.7rem .9rem;border-bottom:1px solid var(--border)}.table td{padding:.75rem .9rem;border-bottom:1px solid var(--border);color:var(--text)}.table tbody tr:hover{background:var(--surface-2)}.nav{display:flex;flex-wrap:wrap;gap:.25rem}.nav a{display:inline-flex;align-items:center;gap:.5rem;min-height:36px;padding:.4rem .9rem;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:500}.nav a:hover{background:var(--surface-2);color:var(--text)}.nav a.active,.nav a[aria-current]{background:var(--primary-soft);color:var(--primary-text)}.app-shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;min-height:100dvh}.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:1rem;display:flex;flex-direction:column;gap:1rem}.sidebar .nav{flex-direction:column}.topbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:1rem 1.25rem;border-bottom:1px solid var(--border);background:var(--surface)}.main{min-width:0;padding:1.25rem}@media (max-width:767px){.app-shell{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--border);padding:.75rem;position:sticky;top:0;z-index:5}.sidebar .nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto}.main{padding:1rem}.table-wrap .table{min-width:560px}}@media (pointer:coarse){.btn,.input,.nav a{min-height:44px}}}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopMate — 3-Tier E-Commerce Platform</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <!-- Babel -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316', // Primary vibrant orange
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+              accent: '#ff5500',
+              glow: '#ff8438'
+            },
+            surface: {
+              dark: '#0f1115',
+              card: '#161922',
+              cardLight: '#1f2430',
+              border: '#2a303f'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s infinite linear'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(1.5deg)' },
+            },
+            shimmer: {
+              '0%': { transform: 'translateX(-100%)' },
+              '100%': { transform: 'translateX(100%)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0c0e12;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Custom Glassmorphism */
+    .glass-panel {
+      background: rgba(22, 25, 34, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 115, 22, 0.15);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(26, 31, 42, 0.7) 0%, rgba(18, 21, 29, 0.85) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    
+    .glass-card:hover {
+      border-color: rgba(249, 115, 22, 0.4);
+      box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.25);
+    }
+
+    /* Orange Gradient Glow */
+    .orange-glow {
+      box-shadow: 0 0 35px -5px rgba(249, 115, 22, 0.45);
+    }
+    .text-glow {
+      text-shadow: 0 0 18px rgba(249, 115, 22, 0.6);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f97316;
+      border-radius: 9999px;
+    }
+
+    @media (max-width: 768px) {
+      .container, body { padding: 8px !important; }
+      .hero-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+<style id="cm-auto-fix">
+#root > div.min-h-screen.flex > main.flex-1 > section.py-12.max-w-7xl:nth-of-type(2) > div.flex.flex-col:nth-of-type(1) > div.flex.flex-wrap:nth-of-type(2) > button.px-4.py-2:nth-of-type(1){color:#0f172a !important}
+div.grid.grid-cols-1 > div.glass-card.rounded-2xl > div.p-5.flex-1 > div > div.flex.items-center > span.flex.items-center > span.text-gray-500.font-normal{color:#f8fafc !important}
+div.grid.grid-cols-1:nth-of-type(2) > div.glass-card.rounded-2xl:nth-of-type(2) > div.p-5.flex-1:nth-of-type(2) > div:nth-of-type(1) > div.flex.items-center > span.flex.items-center:nth-of-type(2) > span.text-gray-500.font-normal{color:#f8fafc !important}
+div.grid.grid-cols-1:nth-of-type(2) > div.glass-card.rounded-2xl:nth-of-type(3) > div.p-5.flex-1:nth-of-type(2) > div:nth-of-type(1) > div.flex.items-center > span.flex.items-center:nth-of-type(2) > span.text-gray-500.font-normal{color:#f8fafc !important}
+div.grid.grid-cols-1:nth-of-type(2) > div.glass-card.rounded-2xl:nth-of-type(4) > div.p-5.flex-1:nth-of-type(2) > div:nth-of-type(1) > div.flex.items-center > span.flex.items-center:nth-of-type(2) > span.text-gray-500.font-normal{color:#f8fafc !important}
+div.grid.grid-cols-1:nth-of-type(2) > div.glass-card.rounded-2xl:nth-of-type(5) > div.p-5.flex-1:nth-of-type(2) > div:nth-of-type(1) > div.flex.items-center > span.flex.items-center:nth-of-type(2) > span.text-gray-500.font-normal{color:#f8fafc !important}
+div.grid.grid-cols-1:nth-of-type(2) > div.glass-card.rounded-2xl:nth-of-type(6) > div.p-5.flex-1:nth-of-type(2) > div:nth-of-type(1) > div.flex.items-center > span.flex.items-center:nth-of-type(2) > span.text-gray-500.font-normal{color:#f8fafc !important}
+</style></head>
+<body>
+  <div id="root"></div>
+
+  <!-- React Code with Babel -->
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    // --- MOCK DATABASE (DATA TIER) ---
+    const INITIAL_PRODUCTS = [
+      {
+        id: "prod_01",
+        name: "ShopMate Pulse Elite ANC",
+        tagline: "Ultra-Low Latency Studio Wireless",
+        category: "Audio",
+        price: 189.99,
+        originalPrice: 249.99,
+        rating: 4.9,
+        reviewsCount: 142,
+        stock: 32,
+        badge: "Hero Edition",
+        isHero: true,
+        colors: [
+          { name: "Tangerine Flare", hex: "#f97316", accent: "#ea580c", gradient: "from-orange-500 to-amber-600" },
+          { name: "Cyber Sunset", hex: "#ff3d00", accent: "#d50000", gradient: "from-red-500 to-orange-500" },
+          { name: "Golden Amber", hex: "#f59e0b", accent: "#d97706", gradient: "from-amber-400 to-orange-600" },
+          { name: "Obsidian Noir", hex: "#262626", accent: "#171717", gradient: "from-neutral-700 to-neutral-900" },
+          { name: "Neon Peach", hex: "#fb7185", accent: "#f43f5e", gradient: "from-rose-400 to-orange-400" }
+        ],
+        description: "Adaptive Active Noise Cancelling, custom 40mm titanium diaphragm drivers, and 65 hours continuous playback.",
+        specs: ["40mm Dynamic Titanium Drivers", "65h Battery Life + Quick Charge", "Spatial 3D Sound Engine", "Weight: 240g"]
+      },
+      {
+        id: "prod_02",
+        name: "Aura Smartwatch Titan Gen-3",
+        tagline: "Titanium Chassis with OLED HUD",
+        category: "Wearables",
+        price: 279.00,
+        originalPrice: 320.00,
+        rating: 4.8,
+        reviewsCount: 88,
+        stock: 14,
+        badge: "Trending",
+        colors: [{ name: "Space Orange", hex: "#f97316" }],
+        description: "Military-grade sapphire crystal with dual-band GPS, VO2 max tracking, and ambient display.",
+        specs: ["Sapphire Glass & Titanium Frame", "14-Day Battery", "Dual-Band GPS", "50m Water Resistance"]
+      },
+      {
+        id: "prod_03",
+        name: "ShopMate Lumina Mechanical Board",
+        tagline: "Gasket-Mounted Hot-Swappable Switches",
+        category: "Workspace",
+        price: 139.50,
+        originalPrice: 169.00,
+        rating: 4.7,
+        reviewsCount: 64,
+        stock: 22,
+        badge: "Hot",
+        colors: [{ name: "Amber Backlit", hex: "#f59e0b" }],
+        description: "Pre-lubed linear switches, custom brass weight, PBT doubleshot keycaps, and orange ambient underglow.",
+        specs: ["Hot-Swappable 5-Pin", "Bluetooth 5.2 + 2.4Ghz Wireless", "South-facing Amber LEDs", "CNC Anodized Case"]
+      },
+      {
+        id: "prod_04",
+        name: "Veloce Hyperlight Sneakers",
+        tagline: "Carbon Plate Energy Return Soles",
+        category: "Footwear",
+        price: 155.00,
+        originalPrice: 195.00,
+        rating: 4.9,
+        reviewsCount: 210,
+        stock: 8,
+        badge: "Limited Stock",
+        colors: [{ name: "Volt Orange", hex: "#ea580c" }],
+        description: "Engineered breathable mesh upper with responsive carbon-fiber propulsion plate.",
+        specs: ["Carbon Plate Midsole", "Weight: 198g per shoe", "GripMax Rubber Outsole", "Zero Drop Comfort"]
+      },
+      {
+        id: "prod_05",
+        name: "ShopMate Nomad 35L Tech Pack",
+        tagline: "Weatherproof Ballistic Cordura",
+        category: "Accessories",
+        price: 119.00,
+        originalPrice: 140.00,
+        rating: 4.6,
+        reviewsCount: 52,
+        stock: 19,
+        badge: null,
+        colors: [{ name: "Clay Orange & Graphite", hex: "#c2410c" }],
+        description: "Dedicated 16” padded laptop bay, magnetic Fidlock buckles, and quick-access passport pocket.",
+        specs: ["1000D Cordura Nylon", "Fidlock V-Buckles", "Luggage Pass-Through", "YKK Aquaguard Zippers"]
+      },
+      {
+        id: "prod_06",
+        name: "Flux Hi-Fi DAC & Amp",
+        tagline: "Lossless DSD512 Studio Converter",
+        category: "Audio",
+        price: 219.00,
+        originalPrice: 259.00,
+        rating: 4.95,
+        reviewsCount: 79,
+        stock: 11,
+        badge: "Audiophile",
+        colors: [{ name: "Burnished Copper-Orange", hex: "#ea580c" }],
+        description: "Dual ES9038Q2M SABRE chips delivering crystal clear lossless streaming with rich warmth.",
+        specs: ["Dual ESS Sabre DACs", "32-bit / 768kHz DSD512", "Balanced 4.4mm Output", "Brushed Aluminum"]
+      }
+    ];
+
+    // --- APPLICATION TIER (LOGIC / REST API SIMULATION) ---
+    class ShopMateBackendService {
+      constructor() {
+        this.products = [...INITIAL_PRODUCTS];
+        this.orders = [];
+        this.logs = [];
+      }
+
+      logApi(method, endpoint, status, data) {
+        const entry = {
+          time: new Date().toLocaleTimeString(),
+          method,
+          endpoint,
+          status,
+          summary: JSON.stringify(data).slice(0, 60) + '...'
+        };
+        this.logs.unshift(entry);
+        if (this.logs.length > 20) this.logs.pop();
+      }
+
+      async getProducts(category = "All", search = "") {
+        this.logApi("GET", `/api/v1/products?cat=${category}&q=${search}`, 200, { count: this.products.length });
+        return this.products.filter(p => {
+          const matchCat = category === "All" || p.category === category;
+          const matchSearch = p.name.toLowerCase().includes(search.toLowerCase()) || 
+                              p.tagline.toLowerCase().includes(search.toLowerCase());
+          return matchCat && matchSearch;
+        });
+      }
+
+      async submitOrder(orderPayload) {
+        // Business rule: Inventory deduction & order persistence
+        const orderId = "SM-" + Math.floor(100000 + Math.random() * 900000);
+        const order = {
+          id: orderId,
+          ...orderPayload,
+          status: "CONFIRMED",
+          createdAt: new Date().toISOString()
+        };
+
+        // Deduct stock
+        orderPayload.items.forEach(item => {
+          const p = this.products.find(prod => prod.id === item.id);
+          if (p && p.stock >= item.qty) {
+            p.stock -= item.qty;
+          }
+        });
+
+        this.orders.unshift(order);
+        this.logApi("POST", "/api/v1/orders/checkout", 201, { orderId, total: order.total });
+        return order;
+      }
+    }
+
+    const backendApi = new ShopMateBackendService();
+
+    // --- PRESENTATION TIER (REACT APP) ---
+    function App() {
+      // States
+      const [category, setCategory] = useState("All");
+      const [searchQuery, setSearchQuery] = useState("");
+      const [cart, setCart] = useState([]);
+      const [isCartOpen, setIsCartOpen] = useState(false);
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+      const [isArchModalOpen, setIsArchModalOpen] = useState(false);
+      const [viewPortal, setViewPortal] = useState("customer"); // 'customer' or 'admin'
+      const [toast, setToast] = useState(null);
+
+      // Hero Interactive Product Color Switcher state
+      const heroProduct = INITIAL_PRODUCTS[0];
+      const [heroColorIndex, setHeroColorIndex] = useState(0);
+      const [clickRipple, setClickRipple] = useState(false);
+      const [rotationAngle, setRotationAngle] = useState(0);
+
+      const activeHeroColor = heroProduct.colors[heroColorIndex];
+
+      // Handle Hero Click: Color Switcher + Animation
+      const handleHeroProductClick = () => {
+        setHeroColorIndex((prev) => (prev + 1) % heroProduct.colors.length);
+        setRotationAngle((prev) => prev + 15);
+        setClickRipple(true);
+        setTimeout(() => setClickRipple(false), 500);
+
+        const nextColor = heroProduct.colors[(heroColorIndex + 1) % heroProduct.colors.length];
+        showToast(`Hero color switched to ${nextColor.name}! 🎨`, "orange");
+      };
+
+      const showToast = (message, type = "orange") => {
+        setToast({ message, type, id: Date.now() });
+        setTimeout(() => setToast(null), 3500);
+      };
+
+      // Cart Actions
+      const addToCart = (product, colorVariant = null) => {
+        setCart(prev => {
+          const variantName = colorVariant || (product.colors ? product.colors[0].name : "Standard");
+          const existing = prev.find(item => item.id === product.id && item.selectedColor === variantName);
+          if (existing) {
+            return prev.map(item =>
+              (item.id === product.id && item.selectedColor === variantName)
+                ? { ...item, qty: item.qty + 1 }
+                : item
+            );
+          }
+          return [...prev, {
+            ...product,
+            qty: 1,
+            selectedColor: variantName,
+            colorHex: product.colors?.find(c => c.name === variantName)?.hex || "#f97316"
+          }];
+        });
+        showToast(`Added "${product.name}" to cart! 🛒`);
+      };
+
+      const updateCartQty = (id, color, delta) => {
+        setCart(prev => prev.map(item => {
+          if (item.id === id && item.selectedColor === color) {
+            const newQty = item.qty + delta;
+            return newQty > 0 ? { ...item, qty: newQty } : null;
+          }
+          return item;
+        }).filter(Boolean));
+      };
+
+      const cartTotal = useMemo(() => {
+        return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      }, [cart]);
+
+      const cartCount = useMemo(() => {
+        return cart.reduce((count, item) => count + item.qty, 0);
+      }, [cart]);
+
+      // Filtered Products
+      const filteredProducts = useMemo(() => {
+        return INITIAL_PRODUCTS.filter(p => {
+          const matchCat = category === "All" || p.category === category;
+          const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              p.tagline.toLowerCase().includes(searchQuery.toLowerCase());
+          return matchCat && matchSearch;
+        });
+      }, [category, searchQuery]);
+
+      // Complete Simulated Checkout
+      const handleCheckoutSubmit = (formData) => {
+        const orderData = {
+          customer: formData,
+          items: cart,
+          subtotal: cartTotal,
+          tax: cartTotal * 0.08,
+          total: cartTotal + (cartTotal * 0.08)
+        };
+
+        backendApi.submitOrder(orderData).then(createdOrder => {
+          setCart([]);
+          setIsCheckoutOpen(false);
+          setIsCartOpen(false);
+          showToast(`Order Confirmed! Tracking #${createdOrder.id} generated. 🚀`);
+        });
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col bg-[#0b0d11] text-gray-100">
+          
+          {/* TOAST ALERT */}
+          {toast && (
+            <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-brand-500 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-brand-300 transform transition-all duration-300 animate-bounce">
+              <span className="font-bold text-lg">✦</span>
+              <span className="font-medium text-sm tracking-wide">{toast.message}</span>
+            </div>
+          )}
+
+          {/* 3-TIER ARCHITECTURE TOP RIBBON */}
+          <div className="bg-gradient-to-r from-neutral-950 via-surface-card to-neutral-950 border-b border-brand-500/20 py-2 px-4">
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-xs text-gray-400 gap-2">
+              <div className="flex items-center gap-2">
+                <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="text-gray-300 font-semibold tracking-wider">3-TIER ARCHITECTURE ACTIVE:</span>
+                <span className="text-orange-400 bg-brand-900/30 px-2 py-0.5 rounded border border-brand-500/30">Tier 1: React UI</span>
+                <span className="text-amber-400 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-500/30">Tier 2: Business API</span>
+                <span className="text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/30">Tier 3: PostgreSQL Mock</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <button 
+                  onClick={() => setIsArchModalOpen(true)}
+                  className="hover:text-brand-400 text-xs text-orange-300 underline font-medium flex items-center gap-1 transition-colors"
+                >
+                  Inspect Live 3-Tier Logs & Schema →
+                </button>
+                <div className="h-3 w-[1px] bg-gray-700"></div>
+                <button
+                  onClick={() => setViewPortal(viewPortal === "customer" ? "admin" : "customer")}
+                  className="px-2.5 py-0.5 rounded bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-all text-xs"
+                >
+                  {viewPortal === "customer" ? "Go to Admin / Merchant Portal" : "Back to Storefront"}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* HEADER / NAVIGATION */}
+          <header className="sticky top-0 z-40 glass-panel border-b border-brand-500/20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+              
+              {/* Brand Logo */}
+              <div className="flex items-center gap-3 cursor-pointer" onClick={() => { setCategory("All"); setSearchQuery(""); }}>
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-amber-600 flex items-center justify-center orange-glow transform hover:scale-105 transition-transform">
+                  <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.3" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  </svg>
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-display font-black text-2xl text-white tracking-tight">Shop<span className="text-brand-500">Mate</span></span>
+                    <span className="text-[10px] uppercase font-bold tracking-widest px-1.5 py-0.5 bg-brand-500/20 text-brand-400 border border-brand-500/40 rounded">Orange Ed.</span>
+                  </div>
+                  <p className="text-[10px] text-gray-400 font-medium">Enterprise Single-Retailer</p>
+                </div>
+              </div>
+
+              {/* Search Bar */}
+              <div className="flex-1 max-w-md hidden md:block">
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search premium headphones, mechanical boards..."
+                    className="w-full bg-[#12151d] text-sm text-gray-200 pl-10 pr-4 py-2.5 rounded-xl border border-gray-700/80 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 outline-none transition-all placeholder-gray-500"
+                  />
+                  <div className="absolute left-3.5 top-3 text-gray-400">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </div>
+                  {searchQuery && (
+                    <button onClick={() => setSearchQuery("")} className="absolute right-3 top-3 text-gray-400 hover:text-white">✕</button>
+                  )}
+                </div>
+              </div>
+
+              {/* Actions & Cart */}
+              <div className="flex items-center gap-4">
+                <div className="hidden sm:flex flex-col text-right">
+                  <span className="text-xs text-gray-400">Standard Delivery</span>
+                  <span className="text-xs font-semibold text-brand-400">Dhaka & Global Express</span>
+                </div>
+
+                {/* Cart Button */}
+                <button
+                  onClick={() => setIsCartOpen(true)}
+                  className="relative group bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-500 hover:to-amber-500 text-white px-4 py-2.5 rounded-xl font-medium flex items-center gap-2.5 shadow-lg shadow-brand-600/30 hover:shadow-brand-500/50 transition-all duration-200 transform active:scale-95"
+                >
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                  <span className="text-sm font-semibold hidden sm:inline">Cart</span>
+                  <span className="bg-white text-brand-700 text-xs font-black px-2 py-0.5 rounded-full shadow-inner">
+                    {cartCount}
+                  </span>
+                </button>
+              </div>
+
+            </div>
+          </header>
+
+          {/* MAIN CONTENT ROUTING */}
+          {viewPortal === "admin" ? (
+            /* ADMIN / MERCHANT PORTAL VIEW */
+            <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+              <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-800">
+                <div>
+                  <h1 className="text-2xl font-bold font-display text-white flex items-center gap-2">
+                    <span className="w-3 h-3 rounded-full bg-brand-500"></span>
+                    Merchant & Fulfillment Control Center (Tier 2/3)
+                  </h1>
+                  <p className="text-sm text-gray-400 mt-1">Real-time inventory deduction & order orchestration</p>
+                </div>
+                <button 
+                  onClick={() => setViewPortal("customer")} 
+                  className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold rounded-lg border border-gray-700"
+                >
+                  ← Return to Storefront
+                </button>
+              </div>
+
+              {/* Metrics */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div className="glass-card p-5 rounded-2xl border border-gray-800">
+                  <div className="text-xs uppercase tracking-wider text-gray-400 mb-1">Total Store Orders</div>
+                  <div className="text-3xl font-black text-brand-400 font-display">{backendApi.orders.length + 8}</div>
+                  <div className="text-xs text-emerald-400 mt-2">↑ 14% this week</div>
+                </div>
+                <div className="glass-card p-5 rounded-2xl border border-gray-800">
+                  <div className="text-xs uppercase tracking-wider text-gray-400 mb-1">Live Catalog SKUs</div>
+                  <div className="text-3xl font-black text-white font-display">{INITIAL_PRODUCTS.length} SKUs</div>
+                  <div className="text-xs text-orange-400 mt-2">Sync with Postgres DB</div>
+                </div>
+                <div className="glass-card p-5 rounded-2xl border border-gray-800">
+                  <div className="text-xs uppercase tracking-wider text-gray-400 mb-1">Low Stock Alerts</div>
+                  <div className="text-3xl font-black text-rose-400 font-display">
+                    {INITIAL_PRODUCTS.filter(p => p.stock < 15).length}
+                  </div>
+                  <div className="text-xs text-rose-400 mt-2">Action required on Sneakers</div>
+                </div>
+                <div className="glass-card p-5 rounded-2xl border border-gray-800">
+                  <div className="text-xs uppercase tracking-wider text-gray-400 mb-1">Active Architecture</div>
+                  <div className="text-xl font-bold text-emerald-400 font-display mt-2">3-Tier Resilient</div>
+                  <div className="text-xs text-gray-400 mt-2">Stateless API + Relational Store</div>
+                </div>
+              </div>
+
+              {/* Live Inventory Table */}
+              <div className="glass-card rounded-2xl p-6 border border-gray-800 mb-8">
+                <h3 className="text-lg font-bold text-white mb-4 flex items-center justify-between">
+                  <span>Current Inventory Stock & Pricing Engine</span>
+                  <span className="text-xs text-brand-400 font-mono">TABLE: public.products</span>
+                </h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-gray-800 text-gray-400 text-xs">
+                        <th className="pb-3">PRODUCT</th>
+                        <th className="pb-3">CATEGORY</th>
+                        <th className="pb-3">PRICE</th>
+                        <th className="pb-3">STOCK REMAINING</th>
+                        <th className="pb-3">STATUS</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-800/60 font-mono text-xs">
+                      {INITIAL_PRODUCTS.map((prod) => (
+                        <tr key={prod.id} className="hover:bg-white/5 transition-colors">
+                          <td className="py-3 font-sans font-medium text-white flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: prod.colors?.[0]?.hex || '#f97316' }}></span>
+                            {prod.name}
+                          </td>
+                          <td className="py-3 text-gray-400">{prod.category}</td>
+                          <td className="py-3 text-brand-400 font-bold">${prod.price.toFixed(2)}</td>
+                          <td className="py-3">
+                            <span className={`px-2 py-0.5 rounded ${prod.stock < 15 ? 'bg-rose-950 text-rose-300' : 'bg-emerald-950 text-emerald-300'}`}>
+                              {prod.stock} units
+                            </span>
+                          </td>
+                          <td className="py-3 text-gray-300">
+                            {prod.stock > 0 ? "IN_STOCK" : "DEPLETED"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </main>
+          ) : (
+            /* CUSTOMER STOREFRONT VIEW */
+            <main className="flex-1">
+              
+              {/* HERO SECTION WITH DYNAMIC COLOR SWITCHING PRODUCT */}
+              <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-brand-500/10">
+                {/* Background ambient lighting in pure orange */}
+                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[450px] bg-brand-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+                <div className="absolute top-10 right-10 w-[300px] h-[300px] bg-amber-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    {/* Left Copy */}
+                    <div className="lg:col-span-7 space-y-6">
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-bold uppercase tracking-wider">
+                        <span className="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                        Interactive Hero • Click to Change Color
+                      </div>
+
+                      <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-display text-white tracking-tight leading-[1.1]">
+                        Uncompromising Sound. <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-orange-500 to-amber-500 text-glow">
+                          Vibrant Tangerine Edition.
+                        </span>
+                      </h1>
+
+                      <p className="text-gray-300 text-base sm:text-lg max-w-xl font-normal leading-relaxed">
+                        Experience precision acoustics engineered with military-grade titanium drivers. 
+                        Click directly on the flagship headphone or pick swatches below to toggle dynamic finishes live.
+                      </p>
+
+                      {/* Interactive Color Switch Swatches */}
+                      <div className="pt-2">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-2">
+                          <span>Active Variant:</span>
+                          <span className="text-white font-bold bg-neutral-800 px-2.5 py-0.5 rounded border border-gray-700">
+                            {activeHeroColor.name}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          {heroProduct.colors.map((c, idx) => (
+                            <button
+                              key={c.name}
+                              onClick={() => {
+                                setHeroColorIndex(idx);
+                                showToast(`Selected ${c.name} finish!`, "orange");
+                              }}
+                              className={`group relative p-1 rounded-full transition-all duration-300 ${
+                                heroColorIndex === idx 
+                                  ? 'ring-2 ring-brand-500 ring-offset-2 ring-offset-[#0b0d11] scale-110' 
+                                  : 'hover:scale-105 opacity-80 hover:opacity-100'
+                              }`}
+                              title={c.name}
+                            >
+                              <div 
+                                className="w-8 h-8 rounded-full shadow-md"
+                                style={{ backgroundColor: c.hex }}
+                              />
+                            </button>
+                          ))}
+                          <span className="text-xs text-gray-400 pl-2">
+                            (or click the device directly)
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Price & CTA Buttons */}
+                      <div className="pt-4 flex flex-wrap items-center gap-4">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-3xl sm:text-4xl font-extrabold font-display text-brand-400">
+                            ${heroProduct.price}
+                          </span>
+                          <span className="text-lg text-gray-500 line-through">
+                            ${heroProduct.originalPrice}
+                          </span>
+                        </div>
+
+                        <button
+                          onClick={() => addToCart(heroProduct, activeHeroColor.name)}
+                          className="px-7 py-3.5 bg-gradient-to-r from-brand-600 via-brand-500 to-amber-600 hover:from-brand-500 hover:to-amber-500 text-white font-bold rounded-xl shadow-xl shadow-brand-500/25 transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center gap-2.5"
+                        >
+                          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                          </svg>
+                          <span>Order Hero In {activeHeroColor.name}</span>
+                        </button>
+
+                        <button
+                          onClick={() => setSelectedProduct(heroProduct)}
+                          className="px-5 py-3.5 bg-neutral-900/80 hover:bg-neutral-800 text-gray-300 hover:text-white font-semibold rounded-xl border border-gray-700/80 transition-all text-sm"
+                        >
+                          Tech Specs & Diagram
+                        </button>
+                      </div>
+
+                      {/* Hero highlights */}
+                      <div className="pt-3 grid grid-cols-3 gap-3 max-w-lg border-t border-gray-800/80">
+                        <div>
+                          <div className="text-xs text-gray-400">Battery</div>
+                          <div className="text-sm font-bold text-white">65 Hours</div>
+                        </div>
+                        <div>
+                          <div className="text-xs text-gray-400">Latency</div>
+                          <div className="text-sm font-bold text-brand-400">18ms Gaming</div>
+                        </div>
+                        <div>
+                          <div className="text-xs text-gray-400">Drivers</div>
+                          <div className="text-sm font-bold text-white">40mm Titanium</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Hero Product (CLICK ME TO CHANGE COLOR) */}
+                    <div className="lg:col-span-5 flex justify-center items-center relative">
+                      
+                      {/* Click Me Prompt Badge */}
+                      <div 
+                        onClick={handleHeroProductClick}
+                        className="absolute -top-3 right-6 z-20 cursor-pointer bg-brand-500/20 hover:bg-brand-500/30 text-brand-300 border border-brand-500/50 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider backdrop-blur-md shadow-lg flex items-center gap-2 transform hover:scale-105 transition-all"
+                      >
+                        <span className="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                        Click Device to Change Color! ⚡
+                      </div>
+
+                      {/* Interactive Canvas Container */}
+                      <div 
+                        onClick={handleHeroProductClick}
+                        className="relative cursor-pointer select-none group w-full max-w-[420px] aspect-square rounded-3xl glass-card p-6 flex items-center justify-center border-2 border-brand-500/30 hover:border-brand-500 transition-all duration-300"
+                        title="Click to toggle product finish!"
+                      >
+                        {/* Ambient glow behind product that matches current variant */}
+                        <div 
+                          className="absolute inset-8 rounded-full blur-[70px] opacity-40 transition-all duration-700 pointer-events-none"
+                          style={{ backgroundColor: activeHeroColor.hex }}
+                        ></div>
+
+                        {/* Ripple Effect Animation */}
+                        {clickRipple && (
+                          <div className="absolute inset-0 rounded-3xl border-2 border-brand-400 animate-ping pointer-events-none opacity-60"></div>
+                        )}
+
+                        {/* Headphone High-Res Vector Mockup with Dynamic Color Paths */}
+                        <div className="relative w-full h-full flex items-center justify-center transform transition-transform duration-500 group-hover:scale-105">
+                          <svg
+                            viewBox="0 0 400 400"
+                            className="w-full h-full drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)]"
+                            style={{ filter: "drop-shadow(0 15px 25px rgba(0,0,0,0.6))" }}
+                          >
+                            <defs>
+                              <linearGradient id="heroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stopColor={activeHeroColor.hex} />
+                                <stop offset="100%" stopColor={activeHeroColor.accent || "#ea580c"} />
+                              </linearGradient>
+                              <linearGradient id="metalAccents" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stopColor="#d4d4d8" />
+                                <stop offset="50%" stopColor="#71717a" />
+                                <stop offset="100%" stopColor="#27272a" />
+                              </linearGradient>
+                              <radialGradient id="cupShine" cx="50%" cy="30%" r="50%">
+                                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.35" />
+                                <stop offset="100%" stopColor="#000000" stopOpacity="0.4" />
+                              </radialGradient>
+                            </defs>
+
+                            {/* Headband Outer Arch */}
+                            <path
+                              d="M 110 200 C 110 80, 290 80, 290 200"
+                              fill="none"
+                              stroke="url(#metalAccents)"
+                              strokeWidth="22"
+                              strokeLinecap="round"
+                            />
+                            
+                            {/* Headband Cushion in Active Color */}
+                            <path
+                              d="M 130 160 C 145 95, 255 95, 270 160"
+                              fill="none"
+                              stroke="url(#heroGradient)"
+                              strokeWidth="16"
+                              strokeLinecap="round"
+                              opacity="0.95"
+                            />
+
+                            {/* Metal Adjuster Extenders */}
+                            <rect x="98" y="190" width="18" height="35" rx="4" fill="#a1a1aa" />
+                            <rect x="284" y="190" width="18" height="35" rx="4" fill="#a1a1aa" />
+
+                            {/* Left Earcup Fork */}
+                            <path d="M 107 220 L 107 265" stroke="#71717a" strokeWidth="8" strokeLinecap="round" />
+                            {/* Right Earcup Fork */}
+                            <path d="M 293 220 L 293 265" stroke="#71717a" strokeWidth="8" strokeLinecap="round" />
+
+                            {/* Left Earcup Main Body (Changes Color on Click) */}
+                            <g transform="translate(60, 230)">
+                              <ellipse cx="48" cy="40" rx="36" ry="54" fill="url(#heroGradient)" />
+                              <ellipse cx="48" cy="40" rx="36" ry="54" fill="url(#cupShine)" />
+                              {/* Cushion */}
+                              <ellipse cx="64" cy="40" rx="16" ry="48" fill="#1c1917" stroke="#292524" strokeWidth="2" />
+                              {/* Metallic Logo Badge */}
+                              <circle cx="34" cy="40" r="14" fill="#18181b" stroke="url(#heroGradient)" strokeWidth="2.5" />
+                              <path d="M 28 40 L 40 40 M 34 34 L 34 46" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
+                            </g>
+
+                            {/* Right Earcup Main Body (Changes Color on Click) */}
+                            <g transform="translate(255, 230)">
+                              <ellipse cx="40" cy="40" rx="36" ry="54" fill="url(#heroGradient)" />
+                              <ellipse cx="40" cy="40" rx="36" ry="54" fill="url(#cupShine)" />
+                              {/* Cushion */}
+                              <ellipse cx="24" cy="40" rx="16" ry="48" fill="#1c1917" stroke="#292524" strokeWidth="2" />
+                              {/* Metallic Logo Badge */}
+                              <circle cx="54" cy="40" r="14" fill="#18181b" stroke="url(#heroGradient)" strokeWidth="2.5" />
+                              <circle cx="54" cy="40" r="6" fill="url(#heroGradient)" />
+                            </g>
+                          </svg>
+                        </div>
+
+                        {/* Interactive Hint Indicator */}
+                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] text-gray-400 font-mono tracking-wider bg-black/60 px-3 py-1 rounded-full border border-gray-700/60 pointer-events-none">
+                          ⚡ Click body: <span className="text-brand-400 font-bold">{activeHeroColor.name}</span>
+                        </div>
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+              </section>
+
+              {/* STORE CATALOG WITH FILTER & CATEGORY TABS */}
+              <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                {/* Section Header */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                  <div>
+                    <div className="text-xs uppercase tracking-widest text-brand-400 font-bold mb-1">Curated Inventory</div>
+                    <h2 className="text-3xl font-extrabold font-display text-white tracking-tight">
+                      Engineered Essentials
+                    </h2>
+                  </div>
+
+                  {/* Category Pills */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {["All", "Audio", "Wearables", "Workspace", "Footwear", "Accessories"].map(cat => (
+                      <button
+                        key={cat}
+                        onClick={() => setCategory(cat)}
+                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                          category === cat
+                            ? 'bg-brand-500 text-white shadow-lg shadow-brand-500/30'
+                            : 'bg-surface-card hover:bg-neutral-800 text-gray-400 hover:text-white border border-gray-800'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Product Cards Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredProducts.map(product => (
+                    <div
+                      key={product.id}
+                      className="glass-card rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1"
+                    >
+                      {/* Product Preview Image Box */}
+                      <div className="relative aspect-[4/3] bg-gradient-to-b from-[#1c202a] to-[#12151d] p-6 flex items-center justify-center overflow-hidden">
+                        {product.badge && (
+                          <span className="absolute top-3 left-3 z-10 text-[10px] uppercase font-black tracking-wider px-2.5 py-1 rounded-md bg-brand-500/20 text-brand-400 border border-brand-500/40">
+                            {product.badge}
+                          </span>
+                        )}
+                        <span className="absolute top-3 right-3 text-xs text-gray-400 font-mono">
+                          Stock: {product.stock}
+                        </span>
+
+                        {/* Minimalist Graphic representation for each category */}
+                        <div className="w-32 h-32 rounded-2xl bg-gradient-to-br from-neutral-800 to-neutral-900 border border-neutral-700/50 flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition-transform duration-300">
+                          {product.category === "Audio" && (
+                            <svg className="w-16 h-16 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                            </svg>
+                          )}
+                          {product.category === "Wearables" && (
+                            <svg className="w-16 h-16 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                          )}
+                          {product.category === "Workspace" && (
+                            <svg className="w-16 h-16 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                          )}
+                          {product.category === "Footwear" && (
+                            <svg className="w-16 h-16 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                          )}
+                          {product.category === "Accessories" && (
+                            <svg className="w-16 h-16 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg>
+                          )}
+                        </div>
+
+                        {/* Quick View Overlay Button */}
+                        <button
+                          onClick={() => setSelectedProduct(product)}
+                          className="absolute inset-x-6 bottom-4 py-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 text-white text-xs font-semibold backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity border border-gray-700 shadow-xl"
+                        >
+                          Quick View Specifications
+                        </button>
+                      </div>
+
+                      {/* Info Body */}
+                      <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between text-xs text-gray-400 mb-1.5">
+                            <span>{product.category}</span>
+                            <span className="flex items-center text-amber-400 font-bold">
+                              ★ {product.rating} <span className="text-gray-500 font-normal ml-1">({product.reviewsCount})</span>
+                            </span>
+                          </div>
+
+                          <h3 className="font-bold text-lg text-white font-display group-hover:text-brand-400 transition-colors">
+                            {product.name}
+                          </h3>
+                          <p className="text-xs text-gray-400 mt-1 line-clamp-2">
+                            {product.description}
+                          </p>
+                        </div>
+
+                        <div className="pt-5 mt-4 border-t border-gray-800/80 flex items-center justify-between">
+                          <div>
+                            <div className="text-xs text-gray-400">Retail Price</div>
+                            <div className="text-xl font-extrabold text-brand-400 font-display">
+                              ${product.price.toFixed(2)}
+                            </div>
+                          </div>
+
+                          <button
+                            onClick={() => addToCart(product)}
+                            className="p-3 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-400 hover:text-white border border-brand-500/30 transition-all active:scale-95 flex items-center gap-1.5"
+                            title="Add to Cart"
+                          >
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            <span className="text-xs font-bold">Add</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* 3-TIER ARCHITECTURE EXPLANATION CALLOUT BANNER */}
+              <section className="py-12 bg-[#090b0e] border-t border-brand-500/15">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="rounded-3xl glass-panel p-8 border border-brand-500/20">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      
+                      <div className="space-y-2">
+                        <div className="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/40 text-orange-400 flex items-center justify-center font-bold font-mono">
+                          T1
+                        </div>
+                        <h4 className="font-bold text-white text-base">Presentation Tier (Front-End)</h4>
+                        <p className="text-xs text-gray-400 leading-relaxed">
+                          Tailwind & React state-driven UI. Real-time visual reactivity, SVG color engine, responsive cart drawers and modal overlays.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center font-bold font-mono">
+                          T2
+                        </div>
+                        <h4 className="font-bold text-white text-base">Application / Logic Tier</h4>
+                        <p className="text-xs text-gray-400 leading-relaxed">
+                          RESTful API simulation (FastAPI pattern), handling cart calculation, tax rules, atomic inventory deductions, and order generation.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-bold font-mono">
+                          T3
+                        </div>
+                        <h4 className="font-bold text-white text-base">Data Storage Tier</h4>
+                        <p className="text-xs text-gray-400 leading-relaxed">
+                          Relational PostgreSQL schema mock. Tracks normalized tables for <code className="text-emerald-400">products</code>, <code className="text-emerald-400">orders</code>, and <code className="text-emerald-400">stock_audit</code>.
+                        </p>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+            </main>
+          )}
+
+          {/* CART DRAWER SLIDE-OVER */}
+          {isCartOpen && (
+            <div className="fixed inset-0 z-50 overflow-hidden">
+              <div 
+                className="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity"
+                onClick={() => setIsCartOpen(false)}
+              ></div>
+
+              <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
+                <div className="w-screen max-w-md bg-[#12151e] border-l border-brand-500/30 flex flex-col shadow-2xl">
+                  
+                  {/* Cart Header */}
+                  <div className="p-6 border-b border-gray-800 flex items-center justify-between bg-surface-card">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold text-sm">
+                        🛒
+                      </div>
+                      <h2 className="font-display font-bold text-lg text-white">Your Shopping Cart</h2>
+                      <span className="text-xs bg-brand-500/20 text-brand-400 px-2 py-0.5 rounded-full font-bold">
+                        {cartCount} items
+                      </span>
+                    </div>
+                    <button
+                      onClick={() => setIsCartOpen(false)}
+                      className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-gray-800"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Cart Items List */}
+                  <div className="flex-1 overflow-y-auto p-6 space-y-4">
+                    {cart.length === 0 ? (
+                      <div className="h-full flex flex-col items-center justify-center text-center p-8 text-gray-400">
+                        <div className="w-16 h-16 rounded-full bg-neutral-800 flex items-center justify-center text-2xl mb-4 text-brand-500">
+                          📦
+                        </div>
+                        <p className="text-base font-semibold text-white">Your cart is currently empty</p>
+                        <p className="text-xs text-gray-500 mt-1">Explore our orange curated tech essentials to add items.</p>
+                      </div>
+                    ) : (
+                      cart.map((item, idx) => (
+                        <div key={`${item.id}-${item.selectedColor}-${idx}`} className="glass-card p-4 rounded-xl flex items-center gap-4 border border-gray-800">
+                          <div 
+                            className="w-12 h-12 rounded-lg flex items-center justify-center text-white font-bold text-xs shadow-inner"
+                            style={{ backgroundColor: item.colorHex || '#f97316' }}
+                          >
+                            ✦
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-sm font-bold text-white truncate">{item.name}</h4>
+                            <p className="text-xs text-brand-400 font-medium">Variant: {item.selectedColor}</p>
+                            <p className="text-xs font-mono text-gray-400 mt-0.5">${item.price.toFixed(2)} each</p>
+                          </div>
+                          
+                          {/* Qty Controls */}
+                          <div className="flex items-center gap-2 bg-neutral-900 px-2 py-1 rounded-lg border border-gray-800">
+                            <button
+                              onClick={() => updateCartQty(item.id, item.selectedColor, -1)}
+                              className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-sm"
+                            >
+                              -
+                            </button>
+                            <span className="text-xs font-bold font-mono text-white px-1">{item.qty}</span>
+                            <button
+                              onClick={() => updateCartQty(item.id, item.selectedColor, 1)}
+                              className="w-6 h-6 flex items-center justify-center text-brand-400 hover:text-white text-sm"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+
+                  {/* Cart Footer */}
+                  {cart.length > 0 && (
+                    <div className="p-6 bg-[#0f1118] border-t border-gray-800 space-y-4">
+                      <div className="space-y-2 text-xs">
+                        <div className="flex justify-between text-gray-400">
+                          <span>Subtotal</span>
+                          <span className="font-mono text-white">${cartTotal.toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between text-gray-400">
+                          <span>Estimated Tax (8%)</span>
+                          <span className="font-mono text-white">${(cartTotal * 0.08).toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between text-gray-400">
+                          <span>Shipping</span>
+                          <span className="text-brand-400 font-bold uppercase">Free Express</span>
+                        </div>
+                        <div className="pt-2 border-t border-gray-800 flex justify-between text-base font-bold text-white">
+                          <span>Final Total</span>
+                          <span className="text-brand-400 font-mono font-display text-lg">
+                            ${(cartTotal * 1.08).toFixed(2)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          setIsCartOpen(false);
+                          setIsCheckoutOpen(true);
+                        }}
+                        className="w-full py-3.5 bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-500 hover:to-amber-500 text-white font-bold rounded-xl shadow-lg shadow-brand-500/30 transition-all text-sm flex items-center justify-center gap-2"
+                      >
+                        <span>Proceed to 3-Tier Checkout</span>
+                        <span>→</span>
+                      </button>
+                    </div>
+                  )}
+
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* CHECKOUT MODAL (TIER 2 TRANSACTION PROCESSING) */}
+          {isCheckoutOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+              <div className="bg-[#131620] border border-brand-500/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+                <button
+                  onClick={() => setIsCheckoutOpen(false)}
+                  className="absolute top-4 right-4 text-gray-400 hover:text-white"
+                >
+                  ✕
+                </button>
+
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center text-white font-bold">
+                    💳
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white font-display">Instant Order Checkout</h3>
+                    <p className="text-xs text-gray-400">Simulating Tier-2 Payment & Order Placement</p>
+                  </div>
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const fd = new FormData(e.target);
+                    handleCheckoutSubmit({
+                      name: fd.get("name"),
+                      email: fd.get("email"),
+                      address: fd.get("address"),
+                      city: fd.get("city")
+                    });
+                  }}
+                  className="space-y-4 text-xs"
+                >
+                  <div>
+                    <label className="block text-gray-400 mb-1 font-medium">Full Name</label>
+                    <input 
+                      required 
+                      name="name" 
+                      defaultValue="Shariful Islam" 
+                      className="w-full bg-neutral-900 border border-gray-700 rounded-lg p-2.5 text-white outline-none focus:border-brand-500" 
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-gray-400 mb-1 font-medium">Email Address</label>
+                      <input 
+                        required 
+                        name="email" 
+                        type="email" 
+                        defaultValue="shariful@shopmate.dev" 
+                        className="w-full bg-neutral-900 border border-gray-700 rounded-lg p-2.5 text-white outline-none focus:border-brand-500" 
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-gray-400 mb-1 font-medium">City</label>
+                      <input 
+                        required 
+                        name="city" 
+                        defaultValue="Dhaka" 
+                        className="w-full bg-neutral-900 border border-gray-700 rounded-lg p-2.5 text-white outline-none focus:border-brand-500" 
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-gray-400 mb-1 font-medium">Delivery Address</label>
+                    <input 
+                      required 
+                      name="address" 
+                      defaultValue="Gulshan-2, Road 71, House 14" 
+                      className="w-full bg-neutral-900 border border-gray-700 rounded-lg p-2.5 text-white outline-none focus:border-brand-500" 
+                    />
+                  </div>
+
+                  {/* Total summary */}
+                  <div className="bg-neutral-900/80 p-3.5 rounded-xl border border-gray-800 flex justify-between items-center mt-2">
+                    <span className="text-gray-300">Total Charged (with 8% tax):</span>
+                    <span className="text-brand-400 font-bold font-mono text-base">${(cartTotal * 1.08).toFixed(2)}</span>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl shadow-lg transition-all text-sm mt-4 flex items-center justify-center gap-2"
+                  >
+                    <span>Authorize & Confirm Order</span>
+                    <span>✓</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* PRODUCT QUICK VIEW MODAL */}
+          {selectedProduct && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+              <div className="bg-[#141722] border border-brand-500/30 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative">
+                <button
+                  onClick={() => setSelectedProduct(null)}
+                  className="absolute top-5 right-5 text-gray-400 hover:text-white text-lg"
+                >
+                  ✕
+                </button>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                  <div className="aspect-square bg-neutral-900 rounded-2xl flex items-center justify-center border border-gray-800 p-6">
+                    <div className="text-center">
+                      <div className="w-20 h-20 mx-auto rounded-2xl bg-brand-500/20 text-brand-500 flex items-center justify-center text-3xl mb-3">
+                        ✦
+                      </div>
+                      <span className="text-xs uppercase font-mono text-brand-400 tracking-wider font-bold">
+                        {selectedProduct.category} SKU
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                      {selectedProduct.badge || "Verified Quality"}
+                    </span>
+                    <h3 className="text-2xl font-black font-display text-white">{selectedProduct.name}</h3>
+                    <p className="text-xs text-gray-300 leading-relaxed">{selectedProduct.description}</p>
+                    
+                    {/* Specs List */}
+                    <div className="space-y-1.5 pt-2 border-t border-gray-800">
+                      <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Specifications</div>
+                      {selectedProduct.specs?.map((sp, idx) => (
+                        <div key={idx} className="text-xs text-gray-300 flex items-center gap-2">
+                          <span className="text-brand-500 font-bold">›</span> {sp}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pt-4 flex items-center justify-between">
+                      <div className="text-2xl font-black text-brand-400 font-display">
+                        ${selectedProduct.price.toFixed(2)}
+                      </div>
+                      <button
+                        onClick={() => {
+                          addToCart(selectedProduct);
+                          setSelectedProduct(null);
+                        }}
+                        className="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs shadow-lg transition-all"
+                      >
+                        Add to Cart Now
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ARCHITECTURE INSPECTOR MODAL */}
+          {isArchModalOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+              <div className="bg-[#10131b] border border-brand-500/40 rounded-2xl max-w-3xl w-full p-6 shadow-2xl relative max-h-[85vh] flex flex-col">
+                <div className="flex items-center justify-between pb-4 border-b border-gray-800">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <h3 className="text-lg font-bold text-white font-display">Live 3-Tier System Inspector</h3>
+                  </div>
+                  <button onClick={() => setIsArchModalOpen(false)} className="text-gray-400 hover:text-white">✕</button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto py-4 space-y-6 text-xs">
+                  {/* API Calls Log */}
+                  <div>
+                    <div className="text-xs font-bold text-brand-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+                      <span>Tier-2: FastApi Route Call History</span>
+                      <span className="text-[10px] text-gray-500 font-mono">Simulated In-Memory Gateway</span>
+                    </div>
+                    <div className="bg-black/60 rounded-xl p-3 border border-gray-800 font-mono text-[11px] space-y-1.5 max-h-40 overflow-y-auto">
+                      {backendApi.logs.length === 0 ? (
+                        <div className="text-gray-500">No calls dispatched yet. Interact with the store!</div>
+                      ) : (
+                        backendApi.logs.map((lg, i) => (
+                          <div key={i} className="flex items-center justify-between text-gray-300">
+                            <span className="text-brand-400 font-bold">{lg.method} {lg.endpoint}</span>
+                            <span className="text-emerald-400 font-bold">{lg.status}</span>
+                            <span className="text-gray-500 text-[10px]">{lg.time}</span>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Orders Table */}
+                  <div>
+                    <div className="text-xs font-bold text-brand-400 uppercase tracking-wider mb-2">
+                      Tier-3: PostgreSQL Table <code className="text-gray-300 lowercase font-mono">public.orders</code>
+                    </div>
+                    <div className="bg-black/60 rounded-xl p-3 border border-gray-800 font-mono text-[11px]">
+                      {backendApi.orders.length === 0 ? (
+                        <div className="text-gray-500">Zero orders submitted in current session. Run a checkout to see SQL records.</div>
+                      ) : (
+                        backendApi.orders.map((ord) => (
+                          <div key={ord.id} className="border-b border-gray-800/80 py-2 last:border-0">
+                            <div className="text-brand-300 font-bold">ID: {ord.id} | Total: ${ord.total.toFixed(2)}</div>
+                            <div className="text-gray-400 text-[10px]">Customer: {ord.customer.name} ({ord.customer.city})</div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-gray-800 flex justify-end">
+                  <button
+                    onClick={() => setIsArchModalOpen(false)}
+                    className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg text-xs font-semibold"
+                  >
+                    Close Inspector
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* FOOTER */}
+          <footer className="bg-[#090b0e] border-t border-brand-500/20 py-8 text-xs text-gray-500">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-brand-500"></span>
+                <span className="text-gray-300 font-bold">ShopMate Enterprise</span>
+                <span>— Complete 3-Tier Production Architecture</span>
+              </div>
+              <div className="flex items-center gap-6">
+                <span>Vibrant Orange Palette (#f97316)</span>
+                <span>•</span>
+                <span>PostgreSQL & REST Simulated</span>
+                <span>•</span>
+                <span>Interactive React App</span>
+              </div>
+            </div>
+          </footer>
+
+        </div>
+      );
+    }
+
+    // Mount to DOM
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
