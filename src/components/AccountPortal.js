@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { formatPrice } from '../lib/format';
 import Header from './Header';
-import StoreAssistant from './StoreAssistant';
 import TrackOrderDialog from './TrackOrderDialog';
 import {
   getActiveDemoUser,
@@ -288,7 +287,6 @@ export default function AccountPortal({ demoMode = false }) {
         )}
       </main>
       <TrackOrderDialog open={trackOpen} initialOrderId={trackOrderId} onClose={() => setTrackOpen(false)} />
-      <StoreAssistant />
     </>
   );
 }

@@ -6,7 +6,6 @@ import HeroProduct from '../components/HeroProduct';
 import ProductCatalog from '../components/ProductCatalog';
 import CartDrawer from '../components/CartDrawer';
 import TrackOrderDialog from '../components/TrackOrderDialog';
-import StoreAssistant from '../components/StoreAssistant';
 import AboutProfile from '../components/AboutProfile';
 import FooterYear from '../components/FooterYear';
 import {
@@ -239,7 +238,6 @@ export default function HomePage() {
         </div>
         <div className="footer-bottom"><span>© <FooterYear /> Shopmate. Made for everyday living.</span><span><a href="mailto:hello@shopmate.local">hello@shopmate.local</a><span className="footer-dot">·</span> Demo store</span></div>
       </footer>
-      <StoreAssistant />
       <TrackOrderDialog
         open={trackOpen}
         initialOrderId={trackOrderId}
