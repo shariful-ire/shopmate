@@ -2,7 +2,7 @@ import './globals.css';
 import Script from 'next/script';
 
 export const metadata = {
-  title: 'ShopMate — Komola Atelier',
+  title: 'Shopmate',
   description: 'A warm orange shop for audio, home and everyday carry.',
 };
 

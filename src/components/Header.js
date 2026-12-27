@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 export default function Header({ cartCount, onCartClick }) {
-  const [storeName, setStoreName] = useState('ShopMate');
+  const [storeName, setStoreName] = useState('Shopmate');
   useEffect(() => {
     fetch('/api/store-settings', { cache: 'no-store' }).then((response) => response.json()).then((settings) => {
       if (settings.storeName) setStoreName(settings.storeName);

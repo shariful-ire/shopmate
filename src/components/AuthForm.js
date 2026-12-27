@@ -30,10 +30,10 @@ export default function AuthForm() {
 
   return (
     <main className="portal-wrap">
-      <Link className="brand portal-brand" href="/">ShopMate</Link>
+      <Link className="brand portal-brand" href="/">Shopmate</Link>
       <section className="portal-card">
         <p className="eyebrow">{register ? 'Create your account' : 'Welcome back'}</p>
-        <h1>{register ? 'Join ShopMate' : 'Sign in'}</h1>
+        <h1>{register ? 'Join Shopmate' : 'Sign in'}</h1>
         <p className="muted">{register ? 'Create a customer account to keep track of your orders.' : 'Sign in with your email address and password.'}</p>
         <form className="portal-form" onSubmit={submit}>
           {register && <><label className="label" htmlFor="auth-name">Name</label><input className="field" id="auth-name" name="name" minLength={2} maxLength={100} autoComplete="name" required /></>}

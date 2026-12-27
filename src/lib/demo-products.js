@@ -22,7 +22,7 @@ const generatedProducts = Array.from({ length: 192 }, (_, index) => {
     id: 9100 + index,
     name,
     category,
-    description: `A thoughtfully designed ${category.toLowerCase()} essential for everyday use, made for the ShopMate collection.`,
+    description: `A thoughtfully designed ${category.toLowerCase()} essential for everyday use, made for the Shopmate collection.`,
     price: 1400 + ((index * 613) % 16800),
     stock: index % 17 === 0 ? 0 : 4 + ((index * 7) % 29),
     emoji,

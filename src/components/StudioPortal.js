@@ -52,7 +52,7 @@ export default function StudioPortal() {
 
   return (
     <main className="portal-wrap portal-wide studio-page">
-      <header className="portal-top"><Link className="brand" href="/">ShopMate Studio</Link><div><Link className="btn btn-soft" href="/">Shop</Link><button className="btn btn-outline" onClick={logout}>Log out</button></div></header>
+      <header className="portal-top"><Link className="brand" href="/">Shopmate Studio</Link><div><Link className="btn btn-soft" href="/">Shop</Link><button className="btn btn-outline" onClick={logout}>Log out</button></div></header>
       <div className="portal-heading"><p className="eyebrow">Admin workspace</p><h1>Store Studio</h1><p className="muted">Manage products, stock and orders. Every change is checked by the server.</p><a className="btn btn-primary" href="#product-manager">Manage products</a></div>
       {error && <p className="form-error" role="alert">{error}</p>}{message && <p className="success-note" role="status">{message}</p>}
       <section className="metric-grid">
@@ -79,7 +79,7 @@ export default function StudioPortal() {
 
         <section className="portal-card"><h2>Reports</h2><h3>Orders by status</h3><div className="report-list">{Object.entries(data.statusCounts).map(([status, count]) => <div key={status}><span>{status}</span><strong>{count}</strong></div>)}</div><h3>Best-selling products</h3>{data.topProducts.length ? <ol className="top-products">{data.topProducts.map(({ product, quantity }) => <li key={product?.id}>{product?.name || 'Removed product'} <strong>× {quantity}</strong></li>)}</ol> : <p className="muted">Sales data will appear after orders.</p>}<p className="muted">Revenue uses recorded order totals and excludes cancelled/refunded orders. Card payments are not processed.</p></section>
 
-        <section className="portal-card"><h2>Shop settings</h2><form className="portal-form" onSubmit={(event) => { event.preventDefault(); const payload = Object.fromEntries(new FormData(event.currentTarget).entries()); mutate('/api/studio/settings', 'PATCH', payload, 'Shop settings saved.'); }}><label className="label">Shop name<input className="field" name="storeName" defaultValue={data.settings?.storeName || 'ShopMate'} maxLength={100} required /></label><label className="label">ChatterMate HTTPS widget URL (optional)<input className="field" name="chatterMateUrl" type="url" defaultValue={data.settings?.chatterMateUrl || ''} placeholder="https://…" /></label><p className="muted">Leave blank until you have a real ChatterMate URL. No simulated AI answers are shown.</p><button className="btn btn-primary">Save settings</button></form></section>
+        <section className="portal-card"><h2>Shop settings</h2><form className="portal-form" onSubmit={(event) => { event.preventDefault(); const payload = Object.fromEntries(new FormData(event.currentTarget).entries()); mutate('/api/studio/settings', 'PATCH', payload, 'Shop settings saved.'); }}><label className="label">Shop name<input className="field" name="storeName" defaultValue={data.settings?.storeName || 'Shopmate'} maxLength={100} required /></label><label className="label">ChatterMate HTTPS widget URL (optional)<input className="field" name="chatterMateUrl" type="url" defaultValue={data.settings?.chatterMateUrl || ''} placeholder="https://…" /></label><p className="muted">Leave blank until you have a real ChatterMate URL. No simulated AI answers are shown.</p><button className="btn btn-primary">Save settings</button></form></section>
       </div>
     </main>
   );

@@ -45,7 +45,7 @@ export default function StoreAssistant() {
 
   return <aside className="assistant-widget">
     {open && <section className="assistant-panel" role="dialog" aria-label="Product assistant">
-      <div className="assistant-panel-head"><div><span className="footer-kicker">ShopMate assistant</span><strong>Product questions</strong></div><button type="button" onClick={() => setOpen(false)} aria-label="Close assistant">×</button></div>
+      <div className="assistant-panel-head"><div><span className="footer-kicker">Shopmate assistant</span><strong>Product questions</strong></div><button type="button" onClick={() => setOpen(false)} aria-label="Close assistant">×</button></div>
       <div className="assistant-messages">{messages.map((message, index) => <p key={`${message.from}-${index}`} className={`assistant-message ${message.from}`}>{message.text}</p>)}</div>
       <div className="assistant-suggestions">{suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => ask(suggestion)}>{suggestion}</button>)}</div>
       <form className="assistant-form" onSubmit={(event) => { event.preventDefault(); ask(); }}><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about a product..." aria-label="Ask about a product" /><button type="submit" aria-label="Send question">→</button></form>

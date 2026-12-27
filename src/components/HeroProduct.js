@@ -22,7 +22,7 @@ export default function HeroProduct({ product, onAdd }) {
     <section id="top" className="hero">
       <div className="container hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow">ShopMate Atelier</span>
+          <span className="eyebrow">Shopmate Atelier</span>
           <h1>Color you can change with a click.</h1>
           <p className="lead">
             AuraBeat Pro, finished in komola. Click the headphones and the shell

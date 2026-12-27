@@ -134,22 +134,22 @@ export default function HomePage() {
         </section>
         <section id="studio" className="section studio">
           <div className="container">
-            <h2>How this shop is wired</h2>
+            <h2>How it works</h2>
             <div className="steps">
               <article>
                 <span>01</span>
-                <h3>Storefront</h3>
-                <p>React components in src/components. The hero changes colour on every click.</p>
+                <h3>Curated essentials</h3>
+                <p>Explore thoughtfully designed audio, home, and everyday carry pieces picked for daily life.</p>
               </article>
               <article>
                 <span>02</span>
-                <h3>API</h3>
-                <p>/api/products and /api/orders check stock on the server, not in the browser.</p>
+                <h3>Simple checkout</h3>
+                <p>Add your favorites to your bag, review live availability, and place orders in just a few clicks.</p>
               </article>
               <article>
                 <span>03</span>
-                <h3>Database</h3>
-                <p>PostgreSQL through Prisma. Add DATABASE_URL in .env, then push the schema.</p>
+                <h3>Dedicated support</h3>
+                <p>Track orders from your account anytime, or ask our assistant for quick product recommendations.</p>
               </article>
             </div>
           </div>
@@ -159,14 +159,14 @@ export default function HomePage() {
       <footer className="footer">
         <div className="footer-main">
           <div className="footer-brand-column">
-            <a className="footer-brand" href="#top"><span className="brand-mark">S</span><span>ShopMate</span></a>
+            <a className="footer-brand" href="#top"><span className="brand-mark">S</span><span>Shopmate</span></a>
             <p>Thoughtful everyday pieces for your desk, your home and your next good idea.</p>
             <div className="footer-socials" aria-label="Social links"><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a><a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">f</a><a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">𝕏</a></div>
           </div>
           <div className="footer-links"><div><h3>Shop</h3><a href="#shop">All products</a><a href="#shop">New arrivals</a><a href="#shop">Best sellers</a></div><div><h3>Help</h3><a href="/account">My account</a><a href="/login">Sign in</a><a href="mailto:hello@shopmate.local">Contact us</a></div><div><h3>About</h3><a href="#about">Our story</a><a href="#studio">How it works</a><a href="mailto:support@shopmate.local">Support</a></div></div>
           <div className="footer-newsletter"><span className="footer-kicker">Stay in the loop</span><h3>Good things, occasionally.</h3><p>New drops, useful ideas and a little studio news. No clutter.</p><form onSubmit={(event) => event.preventDefault()}><label className="sr-only" htmlFor="footer-email">Email address</label><input id="footer-email" type="email" placeholder="Your email address" required /><button type="submit" aria-label="Subscribe">→</button></form></div>
         </div>
-        <div className="footer-bottom"><span>© <FooterYear /> ShopMate. Made for everyday living.</span><span><a href="mailto:hello@shopmate.local">hello@shopmate.local</a><span className="footer-dot">·</span> Demo store</span></div>
+        <div className="footer-bottom"><span>© <FooterYear /> Shopmate. Made for everyday living.</span><span><a href="mailto:hello@shopmate.local">hello@shopmate.local</a><span className="footer-dot">·</span> Demo store</span></div>
       </footer>
       <StoreAssistant />
       <CartDrawer

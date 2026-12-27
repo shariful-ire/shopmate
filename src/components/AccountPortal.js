@@ -53,7 +53,7 @@ export default function AccountPortal() {
 
   return (
     <main className="portal-wrap portal-wide">
-      <header className="portal-top"><a className="brand" href="/">ShopMate</a><div><a className="btn btn-soft" href="/">Shop</a><button className="btn btn-outline" type="button" onClick={logout}>Log out</button></div></header>
+      <header className="portal-top"><a className="brand" href="/">Shopmate</a><div><a className="btn btn-soft" href="/">Shop</a><button className="btn btn-outline" type="button" onClick={logout}>Log out</button></div></header>
       <div className="portal-heading"><p className="eyebrow">Customer account</p><h1>Your Account</h1><p className="muted">Your profile and order history are private to your account.</p></div>
       {error && <p className="form-error" role="alert">{error}</p>}{message && <p className="success-note" role="status">{message}</p>}
       {loading && <p className="notice">Loading your account…</p>}

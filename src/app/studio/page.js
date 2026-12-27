@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { getCurrentUser } from '../../lib/auth';
 import StudioPortal from '../../components/StudioPortal';
 
-export const metadata = { title: 'Studio · ShopMate' };
+export const metadata = { title: 'Studio · Shopmate' };
 
 async function ProtectedStudio() {
   const user = await getCurrentUser();

@@ -20,7 +20,7 @@ export async function PATCH(request) {
       }
       if (requestRow.status !== 'APPROVED' || requestRow.refundedAt) throw new Error('INVALID_STATE');
       const now = new Date();
-      const updated = await tx.returnRequest.updateMany({ where: { id, status: 'APPROVED', refundedAt: null }, data: { status: 'REFUNDED', refundedAt: now, restockedAt: now, decision: 'Refund recorded; no card payment was processed by ShopMate.' } });
+      const updated = await tx.returnRequest.updateMany({ where: { id, status: 'APPROVED', refundedAt: null }, data: { status: 'REFUNDED', refundedAt: now, restockedAt: now, decision: 'Refund recorded; no card payment was processed by Shopmate.' } });
       if (!updated.count) throw new Error('INVALID_STATE');
       for (const item of requestRow.order.items) await tx.product.update({ where: { id: item.productId }, data: { stock: { increment: item.quantity } } });
       await tx.order.update({ where: { id: requestRow.orderId }, data: { status: 'REFUNDED' } });
