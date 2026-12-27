@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import { db } from '../../../lib/db';
-
-export const dynamic = 'force-dynamic';
+import { getCurrentUser } from '../../../lib/auth';
 
 class OrderError extends Error {}
 
 export async function POST(request) {
+  const currentUser = await getCurrentUser();
   let body;
   try {
     body = await request.json();
@@ -32,13 +32,15 @@ export async function POST(request) {
     if (!Number.isInteger(productId) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
       return NextResponse.json({ error: 'The bag has an invalid item.' }, { status: 400 });
     }
-    quantities.set(productId, (quantities.get(productId) || 0) + quantity);
+    const combined = (quantities.get(productId) || 0) + quantity;
+    if (combined > 99) return NextResponse.json({ error: 'A product quantity cannot exceed 99.' }, { status: 400 });
+    quantities.set(productId, combined);
   }
 
   try {
     const order = await db.$transaction(async (tx) => {
       const products = await tx.product.findMany({
-        where: { id: { in: Array.from(quantities.keys()) } },
+        where: { id: { in: Array.from(quantities.keys()) }, isActive: true },
       });
       if (products.length !== quantities.size) {
         throw new OrderError('A product in your bag is no longer available.');
@@ -56,7 +58,8 @@ export async function POST(request) {
           throw new OrderError('Not enough stock for ' + product.name + '.');
         }
         total += product.price * quantity;
-        lines.push({ productId: product.id, quantity: product.price ? quantity : quantity, price: product.price });
+        if (!Number.isSafeInteger(total) || total > 2147483647) throw new OrderError('The order total is too large.');
+        lines.push({ productId: product.id, quantity, price: product.price });
       }
 
       return tx.order.create({
@@ -65,6 +68,7 @@ export async function POST(request) {
           phone: phone,
           address: address,
           total: total,
+          userId: currentUser?.id,
           items: { create: lines },
         },
       });

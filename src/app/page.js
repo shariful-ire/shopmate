@@ -5,12 +5,17 @@ import Header from '../components/Header';
 import HeroProduct from '../components/HeroProduct';
 import ProductCatalog from '../components/ProductCatalog';
 import CartDrawer from '../components/CartDrawer';
+import StoreAssistant from '../components/StoreAssistant';
+import AboutProfile from '../components/AboutProfile';
 
 export default function HomePage() {
   const [products, setProducts] = useState([]);
   const [status, setStatus] = useState('loading');
   const [loadError, setLoadError] = useState('');
+  const [loadHint, setLoadHint] = useState('');
+  const [demoMode, setDemoMode] = useState(false);
   const [cart, setCart] = useState({});
+  const [cartHydrated, setCartHydrated] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -20,22 +25,39 @@ export default function HomePage() {
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Could not load products.');
+        setDemoMode(Boolean(data.demoMode));
         return data.products || [];
       })
       .then((list) => {
         if (!active) return;
         setProducts(list);
+        try {
+          const stored = JSON.parse(localStorage.getItem('shopmate_cart') || '{}');
+          const next = {};
+          list.forEach((product) => {
+            const quantity = Number(stored[product.id]);
+            if (Number.isInteger(quantity) && quantity > 0 && product.stock > 0) next[product.id] = Math.min(quantity, product.stock);
+          });
+          setCart(next);
+          setCartHydrated(true);
+        } catch { localStorage.removeItem('shopmate_cart'); }
         setStatus('ready');
       })
       .catch((error) => {
         if (!active) return;
         setLoadError(error.message);
+        setLoadHint('Set DATABASE_URL in .env, then run npm run db:push and npm run db:seed.');
         setStatus('error');
       });
     return () => {
       active = false;
     };
   }, [reloadKey]);
+
+  useEffect(() => {
+    if (!cartHydrated) return;
+    localStorage.setItem('shopmate_cart', JSON.stringify(cart));
+  }, [cart, cartHydrated]);
 
   const heroProduct = products.find((item) => item.name.indexOf('AuraBeat') === 0) || null;
   const cartLines = useMemo(
@@ -97,12 +119,15 @@ export default function HomePage() {
         <section id="shop" className="section">
           <div className="container">
             {status === 'loading' && <p className="notice">Loading products...</p>}
-            {status === 'error' && <p className="notice notice-error">{loadError}</p>}
+            {status === 'error' && <div className="notice notice-error"><strong>Products could not load.</strong><p>{loadError}</p><p>{loadHint}</p><button className="btn btn-primary btn-sm" type="button" onClick={() => setReloadKey((key) => key + 1)}>Try again</button></div>}
             {status === 'ready' && products.length === 0 && (
               <p className="notice">No products yet. Run npm run db:seed, then refresh.</p>
             )}
             {status === 'ready' && products.length > 0 && (
+              <>
+              {demoMode && <p className="notice demo-notice">Demo catalogue loaded from the local sample file. Product browsing works; checkout and account changes need a connected database.</p>}
               <ProductCatalog products={products} cart={cart} onAdd={addToCart} />
+              </>
             )}
           </div>
         </section>
@@ -128,8 +153,21 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        <AboutProfile />
       </main>
-      <footer className="footer">ShopMate · React storefront · Next.js API · PostgreSQL</footer>
+      <footer className="footer">
+        <div className="footer-main">
+          <div className="footer-brand-column">
+            <a className="footer-brand" href="#top"><span className="brand-mark">S</span><span>ShopMate</span></a>
+            <p>Thoughtful everyday pieces for your desk, your home and your next good idea.</p>
+            <div className="footer-socials" aria-label="Social links"><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a><a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">f</a><a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">𝕏</a></div>
+          </div>
+          <div className="footer-links"><div><h3>Shop</h3><a href="#shop">All products</a><a href="#shop">New arrivals</a><a href="#shop">Best sellers</a></div><div><h3>Help</h3><a href="/account">My account</a><a href="/login">Sign in</a><a href="mailto:hello@shopmate.local">Contact us</a></div><div><h3>About</h3><a href="#about">Our story</a><a href="#studio">How it works</a><a href="mailto:support@shopmate.local">Support</a></div></div>
+          <div className="footer-newsletter"><span className="footer-kicker">Stay in the loop</span><h3>Good things, occasionally.</h3><p>New drops, useful ideas and a little studio news. No clutter.</p><form onSubmit={(event) => event.preventDefault()}><label className="sr-only" htmlFor="footer-email">Email address</label><input id="footer-email" type="email" placeholder="Your email address" required /><button type="submit" aria-label="Subscribe">→</button></form></div>
+        </div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} ShopMate. Made for everyday living.</span><span><a href="mailto:hello@shopmate.local">hello@shopmate.local</a><span className="footer-dot">·</span> Demo store</span></div>
+      </footer>
+      <StoreAssistant />
       <CartDrawer
         open={cartOpen}
         onClose={() => setCartOpen(false)}

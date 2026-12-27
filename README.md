@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ShopMate
 
-## Getting Started
+ShopMate is a single-retailer e-commerce demo built with Next.js App Router, React, Prisma, and PostgreSQL. It supports a live product catalog, a local cart, simulated checkout, email/password accounts, customer order history, and an admin Studio for product and order management.
 
-First, run the development server:
+## Start locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install Node.js 20.9+ and PostgreSQL 16, then create a database and user named `shopmate` (or use your own credentials).
+2. Copy `.env.example` to `.env`; set `DATABASE_URL`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (at least 12 characters).
+3. Run `npm install`.
+4. Run `npm run db:setup`.
+5. Run `npm run dev` and open `http://localhost:3000`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`db:seed` is safe to rerun: it adds any missing demo products and creates the initial admin if no admin exists. Sign in with the configured admin email and password; customer accounts can be registered on the sign-in page.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Working features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Product catalog, category filter, search, detail pages, and stock-aware cart.
+- Email/password customer registration and login with database-backed, HTTP-only sessions.
+- Demo order placement with stock checks, customer order history, and return requests.
+- Admin Studio: create products, edit prices and stock, hide or remove products, process order status, and review return requests.
+- ChatterMate widget loader in the root layout.
+- `/api/healthz` for app health and `/api/readyz` for database readiness.
+- If PostgreSQL is unavailable, the storefront shows eight local sample products in browse-only demo mode.
 
-## Learn More
+## Before public production use
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This codebase is an MVP, not a completed production commerce platform. It does not process payments, send transactional email, implement hardened refresh-token/CSRF/lockout flows, provide item-level inventory reservations or order idempotency, or include automated end-to-end and concurrency tests. Configure production PostgreSQL, TLS, backups, monitoring, and a real payment/email provider before accepting customers. The ChatterMate browser widget is installed, but its server-side gateway has not been built because its API protocol was not supplied for verification.

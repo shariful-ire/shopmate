@@ -1,4 +1,5 @@
 import './globals.css';
+import Script from 'next/script';
 
 export const metadata = {
   title: 'ShopMate — Komola Atelier',
@@ -16,7 +17,14 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script
+          src="https://chattermate.ai/widget/v1/loader.js"
+          data-agent="agt_3bd12c579b510c5debf0c9c9"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

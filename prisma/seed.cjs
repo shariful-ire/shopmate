@@ -1,9 +1,9 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { PrismaClient } = require('@prisma/client');
 
 function loadEnv() {
-  if (process.env.DATABASE_URL) return;
   const filePath = path.join(__dirname, '..', '.env');
   if (!fs.existsSync(filePath)) return;
   const text = fs.readFileSync(filePath, 'utf8');
@@ -40,13 +40,37 @@ async function main() {
   if (!process.env.DATABASE_URL) {
     throw new Error('DATABASE_URL is missing. Copy .env.example to .env and paste your Postgres URL.');
   }
-  const count = await prisma.product.count();
-  if (count > 0) {
-    console.log('Database already has ' + count + ' products. Skipping seed.');
-    return;
+  const adminEmail = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const adminPassword = String(process.env.ADMIN_PASSWORD || '');
+  if (adminEmail || adminPassword) {
+    if (!adminEmail || adminPassword.length < 12 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminEmail)) {
+      throw new Error('Set both ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters to bootstrap the first admin.');
+    }
+    const existing = await prisma.user.findUnique({ where: { email: adminEmail } });
+    const adminCount = await prisma.user.count({ where: { role: 'ADMIN' } });
+    if (adminCount === 0) {
+      const salt = crypto.randomBytes(16);
+      const hash = crypto.scryptSync(adminPassword, salt, 64);
+      const passwordHash = salt.toString('hex') + ':' + hash.toString('hex');
+      if (existing) {
+        await prisma.user.update({ where: { email: adminEmail }, data: { passwordHash, role: 'ADMIN' } });
+      } else {
+        await prisma.user.create({ data: { name: 'Shop Admin', email: adminEmail, passwordHash, role: 'ADMIN' } });
+      }
+      console.log('Bootstrapped the first admin account.');
+    }
   }
-  await prisma.product.createMany({ data: products });
-  console.log('Seeded ' + products.length + ' products.');
+  let created = 0;
+  for (const product of products) {
+    const existing = await prisma.product.findFirst({ where: { name: product.name } });
+    if (!existing) {
+      await prisma.product.create({ data: product });
+      created += 1;
+    }
+  }
+  const count = await prisma.product.count();
+  await prisma.storeSettings.upsert({ where: { id: 1 }, update: {}, create: { id: 1, storeName: 'ShopMate' } });
+  console.log('Seed complete: added ' + created + ' demo products; ' + count + ' products are available.');
 }
 
 main()

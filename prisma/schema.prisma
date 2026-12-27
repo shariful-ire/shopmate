@@ -7,6 +7,56 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  phone        String    @default("")
+  passwordHash String
+  role         UserRole  @default(CUSTOMER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  orders       Order[]
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  tokenHash String   @unique
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ReturnRequest {
+  id         Int      @id @default(autoincrement())
+  orderId    Int      @unique
+  status     String   @default("PENDING")
+  reason     String
+  decision   String?
+  refundedAt DateTime?
+  restockedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model StoreSettings {
+  id             Int      @id @default(1)
+  storeName      String   @default("ShopMate")
+  chatterMateUrl String?
+  updatedAt      DateTime @updatedAt
+}
+
 model Product {
   id          Int         @id @default(autoincrement())
   name        String
@@ -16,6 +66,7 @@ model Product {
   stock       Int
   emoji       String
   color       String      @default("#f97316")
+  isActive    Boolean     @default(true)
   createdAt   DateTime    @default(now())
   orderItems  OrderItem[]
 }
@@ -28,7 +79,12 @@ model Order {
   total     Int
   status    String      @default("PENDING")
   createdAt DateTime    @default(now())
+  userId    Int?
+  user      User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
   items     OrderItem[]
+  returnRequest ReturnRequest?
+
+  @@index([userId, createdAt])
 }
 
 model OrderItem {
