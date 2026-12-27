@@ -32,6 +32,9 @@ export default function StudioPortal({ demoMode = false }) {
   const [roleId, setRoleId] = useState('jane');
   const [trackOpen, setTrackOpen] = useState(false);
   const [trackOrderId, setTrackOrderId] = useState('');
+  const [chatStatus, setChatStatus] = useState(null);
+  const [chatTestNote, setChatTestNote] = useState('');
+  const [testingChat, setTestingChat] = useState(false);
 
   async function loadDb() {
     let response;
@@ -64,6 +67,44 @@ export default function StudioPortal({ demoMode = false }) {
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demoMode]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/chat', { cache: 'no-store' })
+      .then((response) => response.json())
+      .then((result) => {
+        if (active) setChatStatus(result);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function testChatterMateApi() {
+    setTestingChat(true);
+    setChatTestNote('');
+    setError('');
+    try {
+      const response = await fetch('/api/chat?check=models', { cache: 'no-store' });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setChatTestNote(result.error || 'ChatterMate API check failed.');
+        return;
+      }
+      const modelCount = Array.isArray(result.probe?.models) ? result.probe.models.length : 0;
+      setChatStatus(result);
+      setChatTestNote(
+        modelCount > 0
+          ? `Connected to ${result.probe.baseUrl}. ${modelCount} model(s) returned.`
+          : `Connected to ${result.probe?.baseUrl || 'ChatterMate API'}.`
+      );
+    } catch {
+      setChatTestNote('Could not reach /api/chat.');
+    } finally {
+      setTestingChat(false);
+    }
+  }
 
   function openTrack(orderId = '') {
     setTrackOrderId(orderId ? String(orderId) : '');
@@ -546,11 +587,35 @@ export default function StudioPortal({ demoMode = false }) {
               </label>
               <label className="label">
                 ChatterMate HTTPS widget URL (optional)
-                <input className="field" name="chatterMateUrl" type="url" defaultValue={data.settings?.chatterMateUrl || ''} placeholder="https://…" />
+                <input className="field" name="chatterMateUrl" type="url" defaultValue={data.settings?.chatterMateUrl || ''} placeholder="https://chattermate.ai/..." />
               </label>
-              <p className="muted">Leave blank until you have a real ChatterMate URL. No simulated AI answers are shown.</p>
+              <p className="muted">
+                The built-in ChatterMate widget loader is active on all pages
+                {chatStatus?.widget?.agentId ? ` (${chatStatus.widget.agentId})` : ''}.
+                Never put API keys or secrets in this public URL field.
+              </p>
               <button className="btn btn-primary" type="submit">Save settings</button>
             </form>
+            <div className="muted" style={{ marginTop: 16, display: 'grid', gap: 8 }}>
+              <div>
+                <strong>Browser widget:</strong>{' '}
+                {chatStatus?.widget?.enabled ? 'Active (chattermate.ai/widget/v1/loader.js)' : 'Checking…'}
+              </div>
+              <div>
+                <strong>Server API (/api/chat):</strong>{' '}
+                {chatStatus?.api?.configured
+                  ? `Configured (${chatStatus.api.baseUrl}${chatStatus.api.chatPath})`
+                  : 'Not configured — add CHATTERMATE_API_KEY in .env'}
+              </div>
+              {!demoMode && chatStatus?.api?.configured && (
+                <div>
+                  <button className="btn btn-soft btn-sm" type="button" onClick={testChatterMateApi} disabled={testingChat}>
+                    {testingChat ? 'Testing…' : 'Test API connection'}
+                  </button>
+                </div>
+              )}
+              {chatTestNote && <p style={{ margin: 0 }}>{chatTestNote}</p>}
+            </div>
           </section>
         </div>
       </main>

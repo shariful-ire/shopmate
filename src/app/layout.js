@@ -1,6 +1,12 @@
 import './globals.css';
 import Script from 'next/script';
 
+const DEFAULT_AGENT_ID = 'agt_3bd12c579b510c5debf0c9c9';
+const configuredAgentId = (process.env.NEXT_PUBLIC_CHATTERMATE_AGENT_ID || '').trim();
+const chatterMateAgentId = /^agt_[a-zA-Z0-9_-]+$/.test(configuredAgentId)
+  ? configuredAgentId
+  : DEFAULT_AGENT_ID;
+
 export const metadata = {
   title: 'Shopmate',
   description: 'A warm orange shop for audio, home and everyday carry.',
@@ -21,7 +27,7 @@ export default function RootLayout({ children }) {
         {children}
         <Script
           src="https://chattermate.ai/widget/v1/loader.js"
-          data-agent="agt_3bd12c579b510c5debf0c9c9"
+          data-agent={chatterMateAgentId}
           strategy="afterInteractive"
         />
       </body>

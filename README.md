@@ -136,9 +136,24 @@ Do not use a local `localhost` database URL in Vercel. Vercel cannot reach Postg
 
 ## ChatterMate setup
 
-The supplied browser loader is already included in `src/app/layout.js` with the provided agent ID. The browser widget does not require putting a secret API key in client code.
+The browser widget loader is installed globally in `src/app/layout.js`:
 
-The server-side ChatterMate API gateway is not implemented because the exact ChatterMate endpoint, request payload, and authorization format were not supplied. Do not invent those values. Confirm them from ChatterMate developer documentation before adding server calls.
+```html
+<script src="https://chattermate.ai/widget/v1/loader.js" data-agent="agt_3bd12c579b510c5debf0c9c9" async></script>
+```
+
+Override the agent ID with `NEXT_PUBLIC_CHATTERMATE_AGENT_ID` if needed. Do not put secret API keys in client code or the Studio public URL field.
+
+### Content Security Policy (CSP)
+
+CSP is applied as an HTTP response header in `next.config.mjs` (instead of a bare `<meta http-equiv="Content-Security-Policy">` tag) so `https://chattermate.ai` is allowed for `script-src`, `frame-src`, `img-src`, `connect-src`, `style-src`, and `font-src`, `https://api.chattermate.ai` is allowed for `connect-src`, and Next.js inline hydration scripts continue to work.
+
+### Server-side ChatterMate API (`/api/chat`)
+
+`src/app/api/chat/route.js` and `src/lib/chattermate.js` connect server-side chat requests to the ChatterMate.Ai Developer API with live Shopmate catalog context (public product data only — no customer PII). Set `CHATTERMATE_API_KEY` (`cm_test_...` or `cm_live_...`) in `.env` to enable it:
+
+- `GET /api/chat` — returns public widget/API status (never exposes keys); admins can append `?check=models` to probe `GET /api/v1/models`.
+- `POST /api/chat` — accepts `{ message, history }` or `{ messages }`, rate-limits per IP, supports `/api/v1/chat/completions`, `/api/v1/responses`, and `/api/v1/messages`, and returns `503 CHATTERMATE_NOT_CONFIGURED` cleanly if `CHATTERMATE_API_KEY` is not set.
 
 ## Current limitations before production
 

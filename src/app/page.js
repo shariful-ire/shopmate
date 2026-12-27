@@ -89,7 +89,11 @@ export default function HomePage() {
         }
         return currentDemo;
       });
-      setCart(readCart());
+      const nextCart = readCart();
+      const nextSerialized = JSON.stringify(nextCart);
+      setCart((previous) =>
+        JSON.stringify(previous) === nextSerialized ? previous : nextCart
+      );
     });
 
     return () => {

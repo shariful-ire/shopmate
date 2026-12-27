@@ -231,8 +231,10 @@ export function readCart() {
 
 export function writeCart(cart) {
   if (typeof window === 'undefined') return;
+  const serialized = JSON.stringify(cart);
   try {
-    window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    if (window.localStorage.getItem(CART_KEY) === serialized) return;
+    window.localStorage.setItem(CART_KEY, serialized);
   } catch {
     // Ignore storage write failures.
   }
