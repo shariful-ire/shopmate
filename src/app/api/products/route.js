@@ -1,8 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, connection } from 'next/server';
 import { db } from '../../../lib/db';
 import { demoProducts } from '../../../lib/demo-products';
 
 export async function GET() {
+  await connection();
   try {
     const products = await db.product.findMany({ where: { isActive: true }, orderBy: { id: 'asc' } });
     return NextResponse.json({ products, demoMode: false }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
@@ -11,6 +12,4 @@ export async function GET() {
     return NextResponse.json({ products: demoProducts, demoMode: true }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
   }
 }
-
-// export const dynamic = 'force-dynamic';
 
