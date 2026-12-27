@@ -5,9 +5,19 @@ import Header from '../components/Header';
 import HeroProduct from '../components/HeroProduct';
 import ProductCatalog from '../components/ProductCatalog';
 import CartDrawer from '../components/CartDrawer';
+import TrackOrderDialog from '../components/TrackOrderDialog';
 import StoreAssistant from '../components/StoreAssistant';
 import AboutProfile from '../components/AboutProfile';
 import FooterYear from '../components/FooterYear';
+import {
+  getActiveDemoUser,
+  placeDemoOrder,
+  readCart,
+  readDemoRole,
+  readDemoState,
+  subscribeDemoState,
+  writeCart,
+} from '../lib/demo-store';
 
 export default function HomePage() {
   const [products, setProducts] = useState([]);
@@ -18,30 +28,51 @@ export default function HomePage() {
   const [cart, setCart] = useState({});
   const [cartHydrated, setCartHydrated] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [trackOpen, setTrackOpen] = useState(false);
+  const [trackOrderId, setTrackOrderId] = useState('');
+  const [roleId, setRoleId] = useState('jane');
+  const [activeUser, setActiveUser] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let active = true;
+    const syncDemo = () => {
+      const state = readDemoState();
+      const role = readDemoRole();
+      setRoleId(role);
+      setActiveUser(getActiveDemoUser(state, role));
+      return state;
+    };
+    syncDemo();
+
     fetch('/api/products', { cache: 'no-store' })
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Could not load products.');
-        setDemoMode(Boolean(data.demoMode));
-        return data.products || [];
+        return data;
       })
-      .then((list) => {
+      .then((data) => {
         if (!active) return;
+        const isDemo = Boolean(data.demoMode);
+        setDemoMode(isDemo);
+        const list = isDemo
+          ? readDemoState().products.filter((product) => product.isActive !== false)
+          : data.products || [];
         setProducts(list);
         try {
-          const stored = JSON.parse(localStorage.getItem('shopmate_cart') || '{}');
+          const stored = readCart();
           const next = {};
           list.forEach((product) => {
             const quantity = Number(stored[product.id]);
-            if (Number.isInteger(quantity) && quantity > 0 && product.stock > 0) next[product.id] = Math.min(quantity, product.stock);
+            if (Number.isInteger(quantity) && quantity > 0 && product.stock > 0) {
+              next[product.id] = Math.min(quantity, product.stock);
+            }
           });
           setCart(next);
           setCartHydrated(true);
-        } catch { localStorage.removeItem('shopmate_cart'); }
+        } catch {
+          writeCart({});
+        }
         setStatus('ready');
       })
       .catch((error) => {
@@ -50,22 +81,35 @@ export default function HomePage() {
         setLoadHint('Set DATABASE_URL in .env, then run npm run db:push and npm run db:seed.');
         setStatus('error');
       });
+
+    const unsubscribe = subscribeDemoState(() => {
+      const state = syncDemo();
+      setDemoMode((currentDemo) => {
+        if (currentDemo) {
+          setProducts(state.products.filter((product) => product.isActive !== false));
+        }
+        return currentDemo;
+      });
+      setCart(readCart());
+    });
+
     return () => {
       active = false;
+      unsubscribe();
     };
   }, [reloadKey]);
 
   useEffect(() => {
     if (!cartHydrated) return;
-    localStorage.setItem('shopmate_cart', JSON.stringify(cart));
+    writeCart(cart);
   }, [cart, cartHydrated]);
 
   const heroProduct = products.find((item) => item.name.indexOf('AuraBeat') === 0) || null;
   const cartLines = useMemo(
     () => products.filter((product) => cart[product.id] > 0).map((product) => ({
       ...product,
-      quantity: cart[product.id],
-    })),
+      quantity: Math.min(cart[product.id], product.stock),
+    })).filter((line) => line.quantity > 0),
     [products, cart]
   );
   const cartCount = cartLines.reduce((sum, line) => sum + line.quantity, 0);
@@ -92,7 +136,25 @@ export default function HomePage() {
     });
   }
 
+  function openTrackOrder(orderId = '') {
+    setTrackOrderId(orderId ? String(orderId) : '');
+    setTrackOpen(true);
+  }
+
   async function placeOrder(details) {
+    if (demoMode) {
+      const order = placeDemoOrder({
+        customer: details.customer,
+        phone: details.phone,
+        address: details.address,
+        cartLines,
+        roleId,
+      });
+      setCart({});
+      setProducts(readDemoState().products.filter((product) => product.isActive !== false));
+      return order;
+    }
+
     const response = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -114,7 +176,12 @@ export default function HomePage() {
 
   return (
     <>
-      <Header cartCount={cartCount} onCartClick={() => setCartOpen(true)} />
+      <Header
+        active="catalog"
+        cartCount={cartCount}
+        onCartClick={() => setCartOpen(true)}
+        onTrackOrder={() => openTrackOrder('')}
+      />
       <main>
         <HeroProduct product={heroProduct} onAdd={addToCart} />
         <section id="shop" className="section">
@@ -126,8 +193,12 @@ export default function HomePage() {
             )}
             {status === 'ready' && products.length > 0 && (
               <>
-              {demoMode && <p className="notice demo-notice">Demo catalogue loaded from the local sample file. Product browsing works; checkout and account changes need a connected database.</p>}
-              <ProductCatalog products={products} cart={cart} onAdd={addToCart} />
+                {demoMode && (
+                  <p className="notice demo-notice">
+                    Interactive demo mode: browse products, place orders, track order IDs, request returns as <strong>Jane (Customer)</strong>, and manage inventory/orders as <strong>Alex (Staff Admin)</strong>.
+                  </p>
+                )}
+                <ProductCatalog products={products} cart={cart} onAdd={addToCart} />
               </>
             )}
           </div>
@@ -169,6 +240,11 @@ export default function HomePage() {
         <div className="footer-bottom"><span>© <FooterYear /> Shopmate. Made for everyday living.</span><span><a href="mailto:hello@shopmate.local">hello@shopmate.local</a><span className="footer-dot">·</span> Demo store</span></div>
       </footer>
       <StoreAssistant />
+      <TrackOrderDialog
+        open={trackOpen}
+        initialOrderId={trackOrderId}
+        onClose={() => setTrackOpen(false)}
+      />
       <CartDrawer
         open={cartOpen}
         onClose={() => setCartOpen(false)}
@@ -176,6 +252,10 @@ export default function HomePage() {
         total={cartTotal}
         onChangeQuantity={changeQuantity}
         onPlaceOrder={placeOrder}
+        onTrackOrder={openTrackOrder}
+        defaultCustomer={activeUser?.name || ''}
+        defaultPhone={activeUser?.phone || ''}
+        demoMode={demoMode}
       />
     </>
   );

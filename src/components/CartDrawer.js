@@ -3,13 +3,27 @@
 import { useEffect, useState } from 'react';
 import { formatPrice } from '../lib/format';
 
-export default function CartDrawer({ open, onClose, lines, total, onChangeQuantity, onPlaceOrder }) {
-  const [customer, setCustomer] = useState('');
-  const [phone, setPhone] = useState('');
+export default function CartDrawer({
+  open,
+  onClose,
+  lines,
+  total,
+  onChangeQuantity,
+  onPlaceOrder,
+  onTrackOrder,
+  defaultCustomer = '',
+  defaultPhone = '',
+  demoMode = false,
+}) {
+  const [customer, setCustomer] = useState(null);
+  const [phone, setPhone] = useState(null);
   const [address, setAddress] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [receipt, setReceipt] = useState(null);
+
+  const buyerName = customer ?? defaultCustomer;
+  const buyerPhone = phone ?? defaultPhone;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -33,10 +47,10 @@ export default function CartDrawer({ open, onClose, lines, total, onChangeQuanti
     setError('');
     setBusy(true);
     try {
-      const order = await onPlaceOrder({ customer, phone, address });
+      const order = await onPlaceOrder({ customer: buyerName, phone: buyerPhone, address });
       setReceipt(order);
-      setCustomer('');
-      setPhone('');
+      setCustomer(null);
+      setPhone(null);
       setAddress('');
     } catch (err) {
       setError(err.message || 'Could not place the order.');
@@ -50,23 +64,43 @@ export default function CartDrawer({ open, onClose, lines, total, onChangeQuanti
       <button type="button" className="backdrop" aria-label="Close bag" onClick={onClose} />
       <aside className="drawer" role="dialog" aria-modal="true" aria-label="Bag">
         <div className="drawer-head">
-          <h2>Your bag</h2>
+          <h2>Your cart</h2>
           <button type="button" className="icon-x" onClick={onClose}>Close</button>
         </div>
 
         {showReceipt ? (
           <div className="receipt">
-            <p className="eyebrow">Order saved</p>
+            <p className="eyebrow">Order placed</p>
             <h3>#{receipt.id}</h3>
-            <p>{formatPrice(receipt.total)} · stock updated in the database</p>
+            <p>{formatPrice(receipt.total)} · {demoMode ? 'saved in demo store' : 'stock updated in the database'}</p>
             <p className="muted" style={{ marginTop: 8 }}>No card was charged. This is a demo checkout.</p>
-            <button type="button" className="btn btn-primary" style={{ marginTop: 16 }} onClick={() => { setReceipt(null); onClose(); }}>
-              Keep shopping
-            </button>
+            <div className="button-row" style={{ marginTop: 16, flexWrap: 'wrap' }}>
+              {onTrackOrder && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => {
+                    const orderId = receipt.id;
+                    setReceipt(null);
+                    onClose();
+                    onTrackOrder(orderId);
+                  }}
+                >
+                  Track #{receipt.id}
+                </button>
+              )}
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => { setReceipt(null); onClose(); }}
+              >
+                Keep shopping
+              </button>
+            </div>
           </div>
         ) : (
           <>
-            {lines.length === 0 && <p className="muted">Your bag is empty.</p>}
+            {lines.length === 0 && <p className="muted">Your cart is empty.</p>}
             {lines.map((line) => (
               <div className="line" key={line.id}>
                 <div>
@@ -90,9 +124,9 @@ export default function CartDrawer({ open, onClose, lines, total, onChangeQuanti
                 </div>
                 {error && <p className="form-error">{error}</p>}
                 <label className="label" htmlFor="buyer-name">Name</label>
-                <input id="buyer-name" className="field" value={customer} onChange={(event) => setCustomer(event.target.value)} required />
+                <input id="buyer-name" className="field" value={buyerName} onChange={(event) => setCustomer(event.target.value)} required />
                 <label className="label" htmlFor="buyer-phone">Phone</label>
-                <input id="buyer-phone" className="field" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required />
+                <input id="buyer-phone" className="field" type="tel" value={buyerPhone} onChange={(event) => setPhone(event.target.value)} required />
                 <label className="label" htmlFor="buyer-address">Address</label>
                 <textarea id="buyer-address" className="field" value={address} onChange={(event) => setAddress(event.target.value)} required />
                 <p className="muted" style={{ margin: '10px 0' }}>Demo checkout records the order and reduces stock. No card is charged.</p>
