@@ -7,6 +7,7 @@ import ProductCatalog from '../components/ProductCatalog';
 import CartDrawer from '../components/CartDrawer';
 import StoreAssistant from '../components/StoreAssistant';
 import AboutProfile from '../components/AboutProfile';
+import FooterYear from '../components/FooterYear';
 
 export default function HomePage() {
   const [products, setProducts] = useState([]);
@@ -165,7 +166,7 @@ export default function HomePage() {
           <div className="footer-links"><div><h3>Shop</h3><a href="#shop">All products</a><a href="#shop">New arrivals</a><a href="#shop">Best sellers</a></div><div><h3>Help</h3><a href="/account">My account</a><a href="/login">Sign in</a><a href="mailto:hello@shopmate.local">Contact us</a></div><div><h3>About</h3><a href="#about">Our story</a><a href="#studio">How it works</a><a href="mailto:support@shopmate.local">Support</a></div></div>
           <div className="footer-newsletter"><span className="footer-kicker">Stay in the loop</span><h3>Good things, occasionally.</h3><p>New drops, useful ideas and a little studio news. No clutter.</p><form onSubmit={(event) => event.preventDefault()}><label className="sr-only" htmlFor="footer-email">Email address</label><input id="footer-email" type="email" placeholder="Your email address" required /><button type="submit" aria-label="Subscribe">→</button></form></div>
         </div>
-        <div className="footer-bottom"><span>© 2026 ShopMate. Made for everyday living.</span><span><a href="mailto:hello@shopmate.local">hello@shopmate.local</a><span className="footer-dot">·</span> Demo store</span></div>
+        <div className="footer-bottom"><span>© <FooterYear /> ShopMate. Made for everyday living.</span><span><a href="mailto:hello@shopmate.local">hello@shopmate.local</a><span className="footer-dot">·</span> Demo store</span></div>
       </footer>
       <StoreAssistant />
       <CartDrawer
